@@ -124,6 +124,13 @@ def clear_form():
     card_entry.delete(0, END)
     banked_entry.delete(0, END)
 
+def clear_summary():
+    branch_summ_value.config(text="-")
+    total_sales_value.config(text="-")
+    total_banked_value.config(text="-")
+    variance_value.config(text="-")
+    status_value.config(text="-")
+
 def delete_report():
     global selected_report
     if selected_report is None:
@@ -136,6 +143,7 @@ def delete_report():
         messagebox.showinfo('Deleted', f'{branch} deleted successfully')
         refresh_table()
         clear_form()
+        clear_summary()
         selected_report = None
     return
 
@@ -143,6 +151,7 @@ def reset_button():
     global selected_report
     add_button.config(state='normal')
     clear_form()
+    clear_summary()
     selected_report = None
 
 
@@ -189,7 +198,7 @@ banked_entry.grid(row=5, column=1, padx=10, pady=10)
 add_button = Button(form_frame, text='Add Report', command=add_report)
 add_button.grid(row=6, column=0, padx=10, pady=10)
 add_button.grid(row=6, column=0, padx=10, pady=10, sticky='we')
-update_button = Button(form_frame, text='Edit', command=update_report)
+update_button = Button(form_frame, text='Edit/View Summary', command=update_report)
 update_button.grid(row=6, column=1, padx=10, pady=10, sticky='we')
 reset_button = Button(form_frame, text='Reset', command=reset_button)
 reset_button.grid(row=6, column=2, padx=10, pady=10, sticky='we')
